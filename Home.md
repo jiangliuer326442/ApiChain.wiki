@@ -1,125 +1,246 @@
-https://github.com/user-attachments/assets/ccb21dc1-ed3c-4ed6-8e35-2d7f52e4b70b
+# ApiChain - API Management and Testing Tool
 
-ApiChain是一款基于版本迭代和项目视角的接口测试和文档生成软件，相比于postman这样的外来品，ApiChain 更“懂”你。APIChain拥有如下特色：
+![咨询AI](https://gitee.com/onlinetool/apichain-chinese-documentation/raw/main/images/Apichain_2025-08-29_11-17-00.png)
 
-1. 按迭代产出接口文档，按项目汇总迭代相关接口，迭代文档可生成本机内网ip的链接地址实时共享，也可导出成html、markdown等格式；
-2. 环境变量支持全局、项目、迭代三个层面；
-3. 支持更多类型的随机入参；
-4. 支持URL路径类型的入参的测试和文档生成；
-5. 可将请求返回的header、cookie信息纳入接口文档；
-6. 可将一系列接口的调用入参和返回串联起来调用接口，做成可重复运行的单测用例，甚至包括使用前面步骤返回的cookie、header里的信息；
-7. 迭代单测用例可合并到项目，用于项目的回归测试；
-8. 纯内网，无需连接互联网；
-9. 可将迭代关联的一系列需求文档、ui设计文档的链接以及数据库变动、配置中心变动等信息汇总在这个迭代接口文档里；
+ApiChain is an API management and testing tool designed specifically for developers. It helps manage APIs across different projects and iterations from both an iteration and project perspective. By generating API documentation based on iterations and integrating AI technology, it enables developers to quickly search and understand API functionalities and send network requests. (For more on using the AI assistant, see the [AI Assistant Tutorial](https://gitee.com/onlinetool/mypostman/wikis/ai助手)。
 
-🔥🔥🔥如果你也认可Ta更“懂”你，不妨 [[点击这里给个star](https://github.com/jiangliuer326442/ApiChain)](https://github.com/jiangliuer326442/ApiChain) 支持一下呗 (*￣︶￣)💋💋💋
+---
 
-## 软件下载
+## 🚀 Key Features
 
-基于Electron跨平台开发，可根据你的平台下载源码自行编译，也可直接使用我们这里编译好的
+- **Team Collaboration and Intranet Deployment**：The new team version supports deploying a Runner on an intranet, allowing team members to share data and access iteration development documents via an intranet browser, with API calls forwarded through the Runner.
+- **AI-Powered Search**：After configuring the project’s programming language and framework, leverage large language models to understand the project and search for relevant APIs.
+- **Global Request Parameter Configuration**：Configure global request parameters (e.g., headers, body) for projects.
+- **API Parameter Enum Support**：Enhanced support for parameter types, including enums.
+- **Browser Packet Capture for Quick API Creation**：Generate API request configurations quickly via browser packet capture.
+- **JSON String Parameter Optimization**：Improved handling of JSON string-type request parameters.
 
-windows 平台：[[ApiChain_windows_1.0.7.zip](https://github.com/jiangliuer326442/ApiChain/releases/download/v1.0%2C7/ApiChain_windows_1.0.7.zip)](https://github.com/jiangliuer326442/ApiChain/releases/download/v1.0%2C7/ApiChain_windows_1.0.7.zip)
+---
 
-linux 平台：[[ApiChain_linux_1.0.7.zip](https://github.com/jiangliuer326442/ApiChain/releases/download/v1.0%2C7/ApiChain_linux_1.0.7.zip)](https://github.com/jiangliuer326442/ApiChain/releases/download/v1.0%2C7/ApiChain_linux_1.0.7.zip)
+## 📦 Software Download
 
-mac平台请下载源码自行编译，编译方法参照 从源码编译 部分
+| Platform    | Download Link                                                     |
+| ------- | ------------------------------------------------------------ |
+| Windows | [ApiChain_v1.2.3_windows.zip](https://github.com/jiangliuer326442/ApiChain/releases) |
+| Linux   | [ApiChain_v1.2.3_linux.zip](https://github.com/jiangliuer326442/ApiChain/releases) |
+| macOS   | [ApiChain_v1.2.3_macos.zip](https://github.com/jiangliuer326442/ApiChain/releases) |
 
-**mac 如果遇到无法打开应用的情况，在终端执行命令`sudo spctl --master-disable` 后即可正常打开 **
+> **Note**：Mac users encountering issues opening the app can run the command `sudo spctl --master-disable` in the terminal to resolve it.
 
-## 简介
+---
 
-* 按照项目、文件夹管理我们的接口
+## 📚 Key Terms
 
-  [[在迭代内点击发送请求，可以使用我们给这个迭代设置的环境变量，这些环境变量可以对这个迭代内涉及的全部项目或者某个项目有效。](https://gitee.com/onlinetool/mypostman/wikis/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)](https://gitee.com/onlinetool/mypostman/wikis/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)
+- **Environment**：Includes local, dev, sit (testing), pre (pre-release), and pro (production) environments to isolate data at different stages.
+- **Project**：A business may consist of multiple microservices, each considered a project.
+- **Iteration**：A set of business functionalities completed within a specific time period, potentially involving API development across multiple projects.
+- **Environment Variables**：Key-value datasets specific to development environments, categorized as global, project, iteration, or unit test variables.(For detailed usage, see[Environment Variables Tutorial](https://gitee.com/onlinetool/mypostman/wikis/环境变量))
+- **Unit Test**：Validates specific business processes through chained network requests, supporting assertion verification.
 
-![image-20240706090322612](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-18_17-15-21.png)
+---
 
-- 发送网络请求
+## 🧪 Quick Start: Query City Weather
 
-  [[发送网络请求时，可以使用我们给特定环境设置的环境变量，这些环境变量分为全局有效、特定项目有效、特定版本迭代有效、迭代内特定项目有效。](https://gitee.com/onlinetool/mypostman/wikis/%E5%8F%91%E9%80%81%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82)](https://gitee.com/onlinetool/mypostman/wikis/%E5%8F%91%E9%80%81%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82)
+For a detailed illustrated tutorial,[click here](https://gitee.com/onlinetool/mypostman/wikis/示例1_任意城市查询天气预报).
 
-![image-20240706090456589](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-18_17-33-57.png)
+### 1. Join a Team
 
-* 接口详情页
+- On first launch, select “Online Version” and enter the test server address:`https://runner.apichain.app`。
+- Create a team (e.g., “Weather Forecast Development Team”) by clicking the “Create” button.
 
-  可以查看我们接口的入参和返回示例、接口说明、字段含义说明等
+For more on team version usage and setting up your own intranet server,[see here](https://gitee.com/onlinetool/mypostman/wikis/团队版使用)
 
-![image-20240706090456589](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-18_17-17-17.png)
+### 2. Configure Environment and Project
 
-![image-20240706090456590](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-19_09-54-55.png)
+- **Environment**：Go to “Settings -> Environment -> Add” to configure the environment for API requests (e.g., local environment).
+- **Project**：Go to “Settings -> Project -> Add,” enter the project name, programming language (e.g., Java), and framework (e.g., Spring Boot).
+- **Environment Variables**：Set the API request host address (e.g., `https://pay.apichain.app/test/weather-report/`) in the “Environment Variables” menu.
 
-* 接口文档页
+### 3. Create an Iteration
 
-  以迭代为单位，生成接口文档，可以标注一些这个迭代的注意事项，可导出分享，也可直接通过浏览器共享页面。
+- Go to “Settings -> Iteration -> Add,” enter the iteration name (e.g., “Weather Forecast 2406”), and select the involved microservices.
+- Iteration descriptions support Markdown for easy team viewing.
 
-  [[mock服务器：前端在本地开发阶段，可以不必调用测试环境接口，而是调用接口文档地址的接口，返回文档中配置的mock数据，以此来画界面。](https://gitee.com/onlinetool/mypostman/wikis/mock%E6%9C%8D%E5%8A%A1%E5%99%A8)](https://gitee.com/onlinetool/mypostman/wikis/mock%E6%9C%8D%E5%8A%A1%E5%99%A8)
+### 4. API Testing
 
-![image-20240706090943885](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-18_17-23-36.png)
+For a detailed illustrated tutorial on sending network requests,[click here](https://gitee.com/onlinetool/mypostman/wikis/发送网络请求)
 
-![image-20240706090943886](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-19_09-57-35.png)
+#### Global Request Parameters
 
-* 迭代单测页
+- Configure global request headers in “Project -> Global Parameters -> Headers -> Batch Edit”:
 
-  [[把这个迭代涉及的一系列接口入参和返回串联起来调用，就构成了这个迭代接口的一个测试用例。这些一系列的步骤之间可以顺序自动执行，也可以执行到某一步暂停下来，等待你手动按下继续执行的按钮。](https://gitee.com/onlinetool/mypostman/wikis/%E7%BC%96%E5%86%99%E8%BF%AD%E4%BB%A3%E5%8D%95%E6%B5%8B%E7%94%A8%E4%BE%8B)](https://gitee.com/onlinetool/mypostman/wikis/%E7%BC%96%E5%86%99%E8%BF%AD%E4%BB%A3%E5%8D%95%E6%B5%8B%E7%94%A8%E4%BE%8B)
+  ```
+  Content-Type: application/x-www-form-urlencoded
+  lang: zh
+  ```
 
-  若某个测试用例执行失败，可以点击请求地址跳转到发送请求的页面，可以重复发送单测的请求，用来复现并调试bug。
+#### Query City List
 
-![image-20240706091153839](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-18_18-04-42.png)
+- Send Request: Select project (Weather Forecast) -> Environment (Local) -> Request Method (POST) -> Address（`city-list`）。
+- Save the API to the iteration document, including API description, parameter meanings, and response field explanations.
 
-![image-20240706091217351](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-18_18-06-42.png)
+#### Query City Weather
 
-* 填写单测参数
+- Send a request from the iteration, using iteration-specific environment variables (which take precedence over project variables).
+- Request Address:`query-city-weather`，Parameter `cityId` set to `1`(representing Ankara).
+- When saving the API, configure `cityId` as a selector, allowing users to choose from the city list.
 
-  我们迭代编写单测入参和断言支持大量常用的情景输入，如引起前面步骤的数据，读取项目环境变量数据等，变量支持随机字符串（uuid）、随机整数、当前时间，甚至使用 **eval** 函数自定义您对数据的处理逻辑。这样设计出来的单测，只要接口未做变更，未来无需修改可反复执行。用于迭代的测试以及项目回归测试。
+---
 
-![image-20240706091305806](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/image-20240706091305806.png)
+## 📄 Writing Documentation
 
-- 项目接口管理 & 单测列表页
+- View the API list in the iteration document, with filtering by address, description, project, or folder.
+- Click “Export” to export the document as HTML or Markdown files.
+- Copy the document link via “Membership -> Iteration Document” for online sharing.
 
-  [[迭代结束被关闭时候，这个迭代涉及的所有项目的接口会合并到对应的项目中，点击该项目可以查看这个项目所有的接口名称、含义、字段和返回值说明。你也可以把这个迭代认为值得回归测试的单测用例保留到相关的项目中，用于对项目的回归测试。](https://gitee.com/onlinetool/mypostman/wikis/%E4%BB%8E%E8%BF%AD%E4%BB%A3%E5%88%B0%E9%A1%B9%E7%9B%AE)](https://gitee.com/onlinetool/mypostman/wikis/%E4%BB%8E%E8%BF%AD%E4%BB%A3%E5%88%B0%E9%A1%B9%E7%9B%AE)
+---
 
-![image-20240706091305807](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-19_10-03-05.png)
+## 🧪 Writing and Executing Unit Test Cases
 
-项目的每个单测用例，都可以有自己的环境变量，这些环境变量属于这个单测一系列步骤的共享数据。
+For an illustrated tutorial on writing unit test cases,[see here](https://gitee.com/onlinetool/mypostman/wikis/编写迭代单测用例)
 
-![image-20240706091305808](https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/Snipaste_2024-11-19_10-09-17.png)
+- **Unit Test Goal**：Ensure that selecting any city from the city list returns the city’s weather.
+- **Steps**：
+  1. Query the city list.
+  2. Randomly select a city from the results and call the weather query API.
+- **Assertions**：Add assertions for each step to verify if the API response meets expectations.
+- **Execute Test**：Select the environment (e.g., local), check the test case, and click “Execute Case.”
 
-## 从源码编译
+---
 
-版本依赖：
+## 🔄 Iteration Unit Tests and Project Regression Testing
 
-- nodejs：v20.12.2
-- electron：26.2.4
+For more on the relationship between iterations and projects,[see this link](https://gitee.com/onlinetool/mypostman/wikis/从迭代到项目)
 
-1. 安装 & 配置 yarn
+- **Export Unit Tests to Project**：On the iteration unit test page, click “Export to Project” to copy tests to the project level.
+- **Close Iteration**：After completing an iteration, close it to automatically merge APIs into the project.
+- **Project Regression Testing**：Execute unit test cases in the project, supporting multi-selection to ensure new versions don’t break existing functionality.
 
-```cmd
-npm install -g yarn
-yarn config set ELECTRON_MIRROR https://registry.npmmirror.com/-/binary/electron/
-yarn config set ELECTRON_BUILDER_BINARIES_MIRROR https://registry.npmmirror.com/-/binary/electron-builder-binaries/
-yarn config set registry https://registry.npmmirror.com/
-```
+---
 
-2. 下载依赖包
+## 🔐 User Registration and Login Authentication Example
 
-```cmd
-yarn
-```
+For a detailed illustrated tutorial,[click here](https://gitee.com/onlinetool/mypostman/wikis/示例2_用户注册登录鉴权)
 
-3. 生成可执行文件
+### 1. Initialize
 
-```cmd
-yarn package
-```
+- Add a new project (e.g., “User Management”) and configure the API address prefix (e.g.,`https://pay.apichain.app/test/user/`）。
+- Create an iteration and provide an iteration description.
 
-##
+### 2. User Registration
 
-## 与作者交互
+- API Address：`register`，submit data as follows:
 
-您对软件有任何批评建议，可以加我微信沟通，二维码如下：
+  ```json
+  {
+    "userName": "{{$randomString}}",
+    "password": "{{$randomString}}",
+    "email": "{{$randomEmail}}",
+    "age": "{{$randomAge}}"
+  }
+  ```
 
-<img src="https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/image-20240619222612484.png" width="50%" />
+- Use built-in functions to generate random data to avoid duplicate registrations.
 
-软件目前所有功能均不收费，无需连接外部网络即可使用。如果觉得帮到了你，可以不吝打赏一个鸡腿哦，打赏二维码如下：
+### 3. Get User Avatar
 
-<img src="https://raw.githubusercontent.com/jiangliuer326442/ApiChain/refs/heads/main/doc/images/image-20240619222828912.png" width="50%" />
+- API Address：`avatar/`，path variable：
+
+  ```
+  nickname: Mustafa
+  ```
+
+### 4. Get Logged-In User Information
+
+- Use the JWT (bearer token) returned from the registration API to call the `get-login-user` API to verify login status.
+
+### 5. Login Methods
+
+- **application/json Method**：
+
+  ```json
+  {
+    "type": "by_email",
+    "email": "username@email.com",
+    "password": "password"
+  }
+  ```
+
+- **jsonString Method**：
+
+  ```json
+  {
+    "type": "by_email",
+    "email": "username@email.com",
+    "password": "password"
+  }
+  ```
+
+---
+
+## 📦 Version Release Notes
+
+### v1.2.3
+
+- Added team version functionality, supporting intranet Runner deployment.
+- AI integration for searching project-related APIs using large language models.
+- Support for project-level global request parameter configuration.
+- Support for API parameter enum types.
+- Support for quick API creation via browser packet capture.
+- Optimized handling of JSON string-type request parameters.
+
+### v1.0.9
+
+- Optimized startup speed.
+- Set SSH Key as the default user.
+- Fixed various bugs.
+- Improved interface scrollbar.
+
+---
+
+## 🛠️ Build from Source
+
+### Dependencies
+
+- Node.js：v20.12.2
+- Electron：v26.2.4
+
+### Build Steps
+
+1. Install and configure Yarn:
+
+   ```bash
+   npm install -g yarn
+   yarn config set ELECTRON_MIRROR https://registry.npmmirror.com/-/binary/electron/
+   yarn config set registry https://registry.npmmirror.com/
+   ```
+
+2. Install dependencies：
+
+   ```bash
+   yarn
+   ```
+
+3. Generate executable file：
+
+   ```bash
+   yarn package
+   ```
+
+---
+
+## 📬 Interact with the Author
+
+If you have suggestions or issues with the software, feel free to contact us via **WeChat**：
+
+![微信二维码](https://gitee.com/onlinetool/apichain-chinese-documentation/raw/main/images/image-20240619222612484.png)
+
+If you find this tool helpful, consider supporting development with a small donation：
+
+![打赏二维码](https://gitee.com/onlinetool/apichain-chinese-documentation/raw/main/images/image-20240619222828912.png)
+
+---
+
+## 🌟 Support Us
+
+If you like this project, please [give it a Star](https://github.com/jiangliuer326442/ApiChain) to support us! Your support is our motivation to keep improving 💖
